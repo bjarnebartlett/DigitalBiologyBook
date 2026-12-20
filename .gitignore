@@ -1,0 +1,12 @@
+.DS_Store
+build/
+.venv/
+*.pyc
+.cache
+
+# Vale-synced third-party styles (write-good, proselint). Downloaded by
+# `vale sync`; only our own House style and vocabulary are committed.
+/styles/*
+!/styles/House/
+!/styles/config/
+/Examples/.idea
