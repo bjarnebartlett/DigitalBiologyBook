@@ -1,4 +1,4 @@
-# Chapter 7: Digital Biology in Society
+# Digital Biology in Society
 
 > *"The question is no longer whether we can read and write the code of life, but who gets to hold the pen, and who must live with what is written."*
 
