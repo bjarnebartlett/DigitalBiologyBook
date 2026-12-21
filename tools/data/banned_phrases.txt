@@ -1,0 +1,7 @@
+# One phrase per line, matched case-insensitively on word boundaries.
+# Starter list from CLAUDE.md; edit it to match your own taste.
+it's worth noting
+it is worth noting
+simply
+obviously
+delve

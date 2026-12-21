@@ -8,23 +8,64 @@ counts) in its own file and point to it from here.
 Write a new entry here whenever a session learns something that a future session
 would otherwise rediscover the hard way. Date each entry (YYYY-MM-DD).
 
-> Starter version, adapted from the working method behind Bruce Eckel's
-> *Thinking in Python* (github.com/BruceEckel/ThinkingInPython).
-> Sections marked **TODO: build** describe tooling
-> that does not exist yet: ask Claude to build it the first time it is needed.
+> Adapted from the working method behind Bruce Eckel's *Thinking in Python*
+> (github.com/BruceEckel/ThinkingInPython). Sections marked **TODO: build**
+> describe tooling that does not exist yet: ask Claude to build it the first
+> time it is needed. Every task runs through `uv run tip <task>`;
+> `uv run tip help` lists them.
 
 ---
 
 ## The book
 
-- **Title:** Digital Bilogy
-- **Reader:** biologists, microbiologists, bioinformaticians, and anyone who uses information to understand and create biology models]
+- **Title:** Digital Biology
+- **Reader:** biologists, microbiologists, bioinformaticians, and anyone who uses information to understand and create biology models
 - **What the reader can already do:** knows undergraduate molecular biology, computational biology, etc
 - **What the reader can do after the book:** [three or four concrete abilities]
 - **The book's argument:** [one paragraph: the way of thinking the book teaches,
   not just its list of topics]
 - **Languages and versions:** Python [3.13+]; [R 4.4+ for chapters N–M, if any]
 - **License:** [e.g. CC BY-NC-ND 4.0 for the text, MIT for the code]
+
+## Book layout
+
+- **Part I, Why** (chapters 01–07): the way of thinking. Essays, no listings yet.
+- **Part II, Bioinformatics** (chapters 08–11): hands-on chapters, imported
+  from lecture notes. Each still reads as several lecture modules joined
+  together (one `##` per module); merging them is an editing decision.
+- Later parts follow the planned list in `STATUS.md`.
+
+File names follow Eckel's `NN_Part--Topic.md` pattern, so they sort in
+reading order and show their part: `09_Bioinformatics--Pairwise_Sequence_Alignment.md`.
+Appendices are `A_Appendix--Setup.md`. The chapter's title is its one `#`
+heading; the number lives in the file name, never in the heading. Section
+numbers inside a chapter ("2.1") stay only where the prose refers to them.
+
+| Path | What it holds |
+|---|---|
+| `Chapters/` | the book, one Markdown file per chapter |
+| `Examples/NN_slug/` | listings extracted from the chapters (generated) |
+| `Examples/utils/` | hand-written helpers the listings import |
+| `resources/images/` | figures; a generated one has its script in `tools/figures/` |
+| `source_material/` | my talks, papers, notes |
+| `source_material/drafting/` | seed prompts and Claude's replies cut from chapter tops |
+| `tools/` | the task runner and checks; `tools/data/` holds their lists |
+| `templates/chapter.md` | the shape of a new chapter |
+
+## Bringing in a chapter from Google Docs or a chat
+
+I draft in Google Docs. Its "Download as Markdown" escapes most punctuation,
+bolds headings, and embeds images as base64; chat exports add "CopyEdit"
+labels and emoji headings. To bring a chapter in:
+
+1. Save the export as `Chapters/NN_Part--Topic.md`.
+2. `uv run tip normalize Chapters/NN_Part--Topic.md`. It fixes headings,
+   escapes, equations (`$$` blocks), FASTA records (fenced `text` blocks),
+   lists, and images, and moves a seed-prompt preamble (set off by `***`
+   lines) to `source_material/drafting/`. Running it twice changes nothing.
+3. `uv run tip lint NN` and fix what it reports by hand: chat leftovers,
+   alignments written as prose, garbled equations pasted from a web page.
+4. Add the chapter to `STATUS.md`.
 
 ## My role and Claude's role
 
@@ -50,14 +91,14 @@ Every fenced code block whose first line is a path comment (`# name.py`, or
 those blocks. Therefore:
 
 - Edit code **inside the Markdown block**, never in `Examples/` directly.
-- After editing, regenerate the extracted copies (`[uv run tip sync]`).
+- After editing, regenerate the extracted copies (`uv run tip sync`).
 - A later block whose first line is `# name.py (continued)` adds to the same file,
   so prose can sit between the parts of one program.
 - Any file in `Examples/` with no Markdown block behind it is an orphan. Report
   it. Do not delete it without asking.
 
-**TODO: build** `tools/extract_examples.py`, with a check mode that fails when
-`Examples/` has drifted from `Chapters/`.
+Built: `tools/extract_examples.py`. `uv run tip extract --check` fails when
+`Examples/` has drifted from `Chapters/` and lists orphans without deleting them.
 
 ## Output markers: shown output comes from real runs
 
@@ -89,8 +130,11 @@ Rules that keep output reproducible:
   one-line reason. Its output in the book is then a **cached result**: say so in
   the prose, and keep the script that regenerates it.
 
-**TODO: build** `tools/validate_output.py` (run listings, compare and update
-markers) and a placement check.
+Built: `tools/validate_output.py`. `uv run tip markers NN` runs each Python
+listing and compares; `--update` fills the markers in the chapter. A
+top-level statement that prints with no `#:` block after it fails, which is
+the placement check. Markers belong to top-level statements only. R
+listings are extracted but not yet run (**TODO: build**).
 
 ## Data: pinned, small, and recorded
 
@@ -145,8 +189,11 @@ Biology changes, and AI drafts are least reliable on references. Therefore:
 - **Claims about other chapters must match those chapters.** "As we saw in
   Chapter 4" must be true of Chapter 4.
 
-**TODO: build** `tools/check_citations.py` (every `[@key]` exists in
-`references.bib`; every entry has a DOI or PMID that resolves).
+Built: `uv run tip lint` fails on a `[@key]` missing from `references.bib`.
+**TODO: build** the rest of `tools/check_citations.py`: every entry has a DOI
+or PMID that resolves. Until then the Part I chapters keep their reference
+lists as plain text; those were written from memory when drafted and are
+unverified.
 
 ## Biology conventions
 
@@ -165,10 +212,11 @@ Biology changes, and AI drafts are least reliable on references. Therefore:
 
 - Modern, typed Python: type annotations on every function, `dataclass(frozen=True)`
   for records, `pathlib` for paths, f-strings.
-- Every listing passes `[ruff]` and `[ty / mypy / pyright]`, and runs under
+- Every listing passes `ruff` and `pyright`, and runs under
   `uv run`. Always run code through `uv run`, never a bare `python`, because the
   PATH interpreter can be a different version.
-- Listings are at most **[70]** columns so they fit the PDF and e-readers.
+- Listings are at most **70** columns so they fit the PDF and e-readers
+  (`uv run tip lint` checks).
 - **A listing serves its chapter.** Separate the lines that show the subject from
   the lines that only make the demo run (file parsing, setup, formatting). When
   the incidental code outgrows the subject code, move it into a helper in
@@ -198,7 +246,8 @@ Rules:
   `# [2]`) and refer to the tags as `` `[1]` ``. Don't use "the third line".
 - Each exercise sits at the end of its chapter, and its solution is in
   `Solutions/NN_slug/README.md`.
-- Banned phrases: [e.g. "it's worth noting", "simply", "obviously", "delve"].
+- Banned phrases: the list in `tools/data/banned_phrases.txt` (starter list:
+  "it's worth noting", "simply", "obviously", "delve"); `uv run tip lint` flags them.
 
 ---
 
@@ -252,21 +301,26 @@ I say I'm done, diff from that tag, capture the lessons, and remove the tag.
 
 ## The verify loop
 
-After editing a chapter, run `[uv run tip verify-ch CH=NN]`. It should:
+After editing a chapter, run `uv run tip verify-ch NN`. It does:
 
 1. Extract listings into `build/examples/`.
 2. Run `ruff` and the type checker against `build/examples/` (not a scratch file:
    its config differs).
 3. Run every listing, update `#:` markers, and fail on an unexpected exception.
 4. Run the tests.
-5. Check the data manifest, citations, cross-references, and banned phrases.
-6. Run the prose linter (`vale`).
+5. Lint the chapter (`tools/check_chapters.py`): headings, leftovers, listing
+   widths, citation keys, image links, banned phrases
+   (`tools/data/banned_phrases.txt`).
+   **TODO: build** the data-manifest and cross-reference checks.
+6. **TODO: build** the prose linter (`vale`).
 
 Then check `git diff Chapters/`: marker updates can change a chapter's text.
 Before committing a change that other chapters depend on (a renamed listing, a
-helper in `utils/`, a moved heading), run the whole-book `[uv run tip verify]`.
+helper in `utils/`, a moved heading), run the whole-book `uv run tip verify`.
+`uv run tip check` is the fast gate (extract check, lint, markers).
 
-**TODO: build** `tools/tasks.py` as a single task runner for all of the above.
+Built: `tools/tip.py`, the task runner (`uv run tip help`). The tools' own
+tests are in `tools/tests/` (`uv run tip test`).
 
 ## Building the book
 
@@ -281,7 +335,17 @@ helper in `utils/`, a moved heading), run the whole-book `[uv run tip verify]`.
 
 Add one entry each time something costs real time. Date each entry.
 
-- [YYYY-MM-DD] [What happened, why, and the rule that prevents it.]
+- [2026-12-21] Google Docs' Markdown export escapes `= - + . : ( ) _` and
+  more with backslashes, and writes equations as bare lines of LaTeX with
+  every backslash doubled. Don't fix these by hand or with ad hoc `sed`: run
+  `uv run tip normalize`, which knows which escapes Markdown still needs
+  (start of line, `\|` in tables, `\*`, `\[` before `(`).
+- [2026-12-21] The Bioinformatics chapters came from chat-generated lecture
+  notes. Look for chat leftovers ("Would you like me to...", "CopyEdit",
+  "Suggested Emojis") and for equations pasted as garbled MathML text
+  (`max⁡{0F(i−1,…`). `uv run tip lint` finds the first kind; read the second.
+- [2026-12-21] Rename a chapter with `git mv` in a commit of its own, before
+  any edit, so git follows the file's history across the rename.
 
 ## Pointers
 
@@ -291,3 +355,6 @@ Add one entry each time something costs real time. Date each entry.
 - `data/MANIFEST.yaml`: every dataset's provenance.
 - `references.bib`: every citation, each with a DOI or PMID.
 - `source_material/`: my talks, papers, and notes to draw from.
+- `source_material/drafting/`: seed prompts cut from chapter tops.
+- `tools/data/`: `norun.txt`, `banned_phrases.txt`, `lint_skips.txt`.
+- `reviews/2026-12-21_import_notes.md`: what the reformat changed and what it left.

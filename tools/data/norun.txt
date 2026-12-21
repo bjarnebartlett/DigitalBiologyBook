@@ -1,0 +1,6 @@
+# Listings the build does not run. One per line:
+#   <chapter folder>/<file> <reason>
+# Example:
+#   10_Genomes--Reads_and_Mapping/align_reads.py needs bwa and 4 GB of reference
+# Its output in the chapter is then a cached result: say so in the prose
+# and keep the script that regenerates it.

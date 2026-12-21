@@ -10,3 +10,6 @@ build/
 !/styles/House/
 !/styles/config/
 /Examples/.idea
+__pycache__/
+.pytest_cache/
+.ruff_cache/

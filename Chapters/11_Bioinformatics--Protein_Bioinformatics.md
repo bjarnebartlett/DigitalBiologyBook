@@ -382,7 +382,7 @@ URL: [http://myhits.isb-sib.ch/cgi-bin/motif_scan](http://myhits.isb-sib.ch/cgi-
 
 ### Results Interpretation
 
-- **True positives**: strong matches (✔).
+- **True positives**: strong matches.
 - **Potential false positives**: question marks (?).
 - **Negative matches**: not seen.
 - **Match types**:
@@ -493,13 +493,13 @@ This section explores the main types of PTMs and the **bioinformatics tools** th
 **Prediction Tools:**
 
 - **NetPhos Suite**: General phosphorylation site predictor using neural networks.
-  🔗 [NetPhos](http://www.cbs.dtu.dk/services/NetPhos/)
+  [NetPhos](http://www.cbs.dtu.dk/services/NetPhos/)
 
 - **NetPhosK**: Identifies kinase-specific phosphorylation sites.
-  🔗 [NetPhosK](http://www.cbs.dtu.dk/services/NetPhosK/)
+  [NetPhosK](http://www.cbs.dtu.dk/services/NetPhosK/)
 
 - **NetPhosYeast**: Yeast-specific predictions.
-  🔗 [NetPhosYeast](http://www.cbs.dtu.dk/services/NetPhosYeast/)
+  [NetPhosYeast](http://www.cbs.dtu.dk/services/NetPhosYeast/)
 
 **Exercise:**
 
@@ -515,13 +515,13 @@ This section explores the main types of PTMs and the **bioinformatics tools** th
 **Prediction Tools:**
 
 - **NetNGlyc**: Predicts N-linked glycosylation (on asparagine or arginine).
-  🔗 [NetNGlyc](http://www.cbs.dtu.dk/services/NetNGlyc/)
+  [NetNGlyc](http://www.cbs.dtu.dk/services/NetNGlyc/)
 
 - **NetOGlyc**: Predicts O-linked glycosylation (on serine or threonine).
-  🔗 [NetOGlyc](http://www.cbs.dtu.dk/services/NetOGlyc/)
+  [NetOGlyc](http://www.cbs.dtu.dk/services/NetOGlyc/)
 
 - **GPP**: General glycosylation prediction tool.
-  🔗 [GPP](http://comp.chem.nottingham.ac.uk/cgi-bin/glyco/bin/getparams.cgi)
+  [GPP](http://comp.chem.nottingham.ac.uk/cgi-bin/glyco/bin/getparams.cgi)
 
 **Exercise:**
 
@@ -537,7 +537,7 @@ This section explores the main types of PTMs and the **bioinformatics tools** th
 **Prediction Tool:**
 
 - **DISULFIND**: Predicts disulfide bonding patterns.
-  🔗 [DISULFIND](http://disulfind.dsi.unifi.it/)
+  [DISULFIND](http://disulfind.dsi.unifi.it/)
 
 Reference: Ceroni et al. (2006), *Nucleic Acids Research*, 34:W177–W181.
 
@@ -549,10 +549,10 @@ Reference: Ceroni et al. (2006), *Nucleic Acids Research*, 34:W177–W181.
 **Prediction Tools:**
 
 - **SeqCHED**: Predicts metal-binding residues.
-  🔗 [SeqCHED](http://ligin1.weizmann.ac.il/~ronenle/Web/SeqCHED/)
+  [SeqCHED](http://ligin1.weizmann.ac.il/~ronenle/Web/SeqCHED/)
 
 - **MetalDetector**: Identifies metal-coordinating residues.
-  🔗 [MetalDetector](http://metaldetector.dsi.unifi.it/)
+  [MetalDetector](http://metaldetector.dsi.unifi.it/)
 
 **Exercise:**
 
@@ -624,34 +624,34 @@ General rule: **Cytosolic loops tend to have more positively charged residues** 
 - Based on a hidden Markov model trained on 160 TM proteins
 - Predicts TM segments and orientation (in/out)
 - Strength: High accuracy for TM regions; orientation prediction less reliable
-  🔗 [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/)
+  [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/)
 
-**🧪 Try It:** Use accession number **AAH27496.1**. Count TM regions. Check agreement with Entrez annotations.
+**Try It:** Use accession number **AAH27496.1**. Count TM regions. Check agreement with Entrez annotations.
 
 ### 2. Phobius
 
 - Avoids confusion between **signal peptides** and TM helices
 - Helps resolve both **TM regions** and **orientation**
 - Very useful for eukaryotic membrane proteins
-  🔗 [Phobius](http://phobius.sbc.su.se/)
+  [Phobius](http://phobius.sbc.su.se/)
 
-🧠 Tip: Signal peptides are often cleaved off and can confuse TM predictors. Phobius accounts for this.
+Tip: Signal peptides are often cleaved off and can confuse TM predictors. Phobius accounts for this.
 
 ### 3. Additional TM Predictors
 
 - **DAS**: Based on dense alignment surface models
-  🔗 [DAS](http://www.sbc.su.se/~miklos/DAS/)
+  [DAS](http://www.sbc.su.se/~miklos/DAS/)
 
 - **TopPred**: Uses hydropathy and positive-inside rule
-  🔗 [TopPred](http://mobyle.pasteur.fr/cgi-bin/portal.py?#forms::toppred)
+  [TopPred](http://mobyle.pasteur.fr/cgi-bin/portal.py?#forms::toppred)
 
 - **PHDhtm**: Part of PredictProtein; uses machine learning
-  🔗 [PredictProtein](http://predictprotein.org/)
+  [PredictProtein](http://predictprotein.org/)
 
 - **SOSUI**: Classifies soluble vs. membrane proteins
-  🔗 [SOSUI](http://bp.nuap.nagoya-u.ac.jp/sosui/sosui_submit.html)
+  [SOSUI](http://bp.nuap.nagoya-u.ac.jp/sosui/sosui_submit.html)
 
-**🧪 TM Prediction Exercise:**
+**TM Prediction Exercise:**
 
 1. Use the **dpy.txt** sequence.
 2. Run **TMHMM** and **Phobius**.
@@ -670,16 +670,16 @@ General rule: **Cytosolic loops tend to have more positively charged residues** 
 
 - Uses **Support Vector Machines (SVMs)**
 - Predicts beta-barrel membrane-spanning segments
-  🔗 [TBBPred](http://www.imtech.res.in/raghava/tbbpred/)
-  (⚠️ May be down intermittently)
+  [TBBPred](http://www.imtech.res.in/raghava/tbbpred/)
+  (May be down intermittently)
 
 ### 2. PRED-TMBB
 
 - Hidden Markov Model (HMM) based
 - Typically more stable server
-  🔗 [PRED-TMBB](http://biophysics.biol.uoa.gr/PRED-TMBB/)
+  [PRED-TMBB](http://biophysics.biol.uoa.gr/PRED-TMBB/)
 
-**🧪 Beta-Barrel Exercise:**
+**Beta-Barrel Exercise:**
 
 1. Use the **bbarrel.txt** protein.
 2. Run both **TBBPred** and **PRED-TMBB**.
@@ -741,9 +741,9 @@ These tools rely on **sequence motifs**, **machine learning**, and **homology** 
   - **PSORT**: for bacteria and plants
   - **PSORT II**: for animals and yeast
   - **WoLF PSORT**: most up-to-date; supports eukaryotes
-    🔗 [WoLF PSORT](http://www.genscript.com/wolf-psort.html)
+    [WoLF PSORT](http://www.genscript.com/wolf-psort.html)
 
-🧠 *Example Output*:
+*Example Output*:
 
 “Of the 32 nearest neighbors, 25 are extracellular, 3 are peroxisomal, 2 are mitochondrial.”
 
@@ -751,7 +751,7 @@ These tools rely on **sequence motifs**, **machine learning**, and **homology** 
 
 - Combines **SVM (Support Vector Machine)** with homology-based approaches.
 - Predicts across both **prokaryotes** and **eukaryotes**.
-  🔗 [CELLO](http://cello.life.nctu.edu.tw/)
+  [CELLO](http://cello.life.nctu.edu.tw/)
 
 ### MultiLoc2
 
@@ -760,29 +760,29 @@ These tools rely on **sequence motifs**, **machine learning**, and **homology** 
   - Amino acid composition
   - Functional domain motifs
 - Can output 4 or 9 localization classes.
-  🔗 [MultiLoc2](http://www-abi.informatik.uni-tuebingen.de/Services/MultiLoc2)
+  [MultiLoc2](http://www-abi.informatik.uni-tuebingen.de/Services/MultiLoc2)
 
 ### TargetP
 
 - Focused on N-terminal targeting peptides.
 - Distinguishes between mitochondrial, chloroplast, secretory, and other signals.
-  🔗 TargetP
+  TargetP
 
 ### MITOPROT
 
 - Predicts **mitochondrial targeting sequences**.
 - Calculates probability of mitochondrial import.
-  🔗 [MITOPROT](http://ihg.gsf.de/ihg/mitoprot.html)
+  [MITOPROT](http://ihg.gsf.de/ihg/mitoprot.html)
 
 ### ChloroP
 
 - Predicts **chloroplast** transit peptides in plants.
-  🔗 [ChloroP](http://www.cbs.dtu.dk/services/ChloroP/)
+  [ChloroP](http://www.cbs.dtu.dk/services/ChloroP/)
 
 ### Predotar
 
 - Focused on mitochondrial, plastid, and secretory targeting.
-  🔗 Predotar
+  Predotar
 
 ---
 
@@ -864,7 +864,7 @@ Secondary structure prediction is one of the most fundamental tasks in structura
 - P \> 1 = likely to form a given structure
 - Accuracy: \~50–60%
 
-🔗 Try it: [Chou-Fasman Tool](http://fasta.bioch.virginia.edu/fasta_www2/fasta_www.cgi?rm=misc1)
+Try it: [Chou-Fasman Tool](http://fasta.bioch.virginia.edu/fasta_www2/fasta_www.cgi?rm=misc1)
 
 ### 2. GOR Method (Garnier-Osguthorpe-Robson)
 
@@ -882,9 +882,9 @@ Secondary structure prediction is one of the most fundamental tasks in structura
 
 **Notable Tools:**
 
-- **HNN** 🔗 [HNN Server](http://npsa-pbil.ibcp.fr/cgi-bin/npsa_automat.pl?page=/NPSA/npsa_hnn.html)
-- **PHD** 🔗 [PHD Server](http://npsa-pbil.ibcp.fr/cgi-bin/npsa_automat.pl?page=/NPSA/npsa_phd.html)
-- **YASPIN** (backup) 🔗 [YASPIN](http://www.ibi.vu.nl/programs/yaspinwww/)
+- **HNN** [HNN Server](http://npsa-pbil.ibcp.fr/cgi-bin/npsa_automat.pl?page=/NPSA/npsa_hnn.html)
+- **PHD** [PHD Server](http://npsa-pbil.ibcp.fr/cgi-bin/npsa_automat.pl?page=/NPSA/npsa_phd.html)
+- **YASPIN** (backup) [YASPIN](http://www.ibi.vu.nl/programs/yaspinwww/)
 
 ### 4. Homology-Based Methods
 
@@ -893,11 +893,11 @@ Secondary structure prediction is one of the most fundamental tasks in structura
 
 **Notable Tools:**
 
-- **PSIPRED** 🔗 [PSIPRED](http://bioinf.cs.ucl.ac.uk/psipred/)
-- **SSPro** 🔗 [SSPro via SCRATCH](http://www.ics.uci.edu/~baldig/scratch/)
-- **SPIDER2** 🔗 [SPIDER2](http://sparks-lab.org/yueyang/server/SPIDER2/)
-- **DISTILL** 🔗 [DISTILL](http://distillf.ucd.ie/distill/)
-- **JPred** 🔗 [JPred](http://www.compbio.dundee.ac.uk/jpred/)
+- **PSIPRED** [PSIPRED](http://bioinf.cs.ucl.ac.uk/psipred/)
+- **SSPro** [SSPro via SCRATCH](http://www.ics.uci.edu/~baldig/scratch/)
+- **SPIDER2** [SPIDER2](http://sparks-lab.org/yueyang/server/SPIDER2/)
+- **DISTILL** [DISTILL](http://distillf.ucd.ie/distill/)
+- **JPred** [JPred](http://www.compbio.dundee.ac.uk/jpred/)
 
 ### Practical Exercise
 
@@ -990,7 +990,7 @@ Thanks to advances in **bioinformatics**, we can predict 3D structures from sequ
   5. Sidechain refinement
   6. Model evaluation (e.g., Ramachandran plot)
 
-🛠 Tools:
+Tools:
 
 - **SWISS-MODEL**, **Modeller**
 - **PHYRE2**: [phyre2](http://www.sbg.bio.ic.ac.uk/phyre2/)
@@ -1002,7 +1002,7 @@ Thanks to advances in **bioinformatics**, we can predict 3D structures from sequ
 - Assumes limited number of folds (\~1,000–2,000)
 - Uses energy or profile methods to select best fit
 
-🛠 Tools:
+Tools:
 
 - **FUGUE**: [FUGUE](http://mizuguchilab.org/fugue/)
 - **3D-PSSM** (part of PHYRE)
@@ -1014,7 +1014,7 @@ Thanks to advances in **bioinformatics**, we can predict 3D structures from sequ
 - Most computationally intensive
 - Less accurate; used when no templates available
 
-🛠 Tools:
+Tools:
 
 - **Robetta**: [Robetta](http://robetta.bakerlab.org/)
 - **SPIDER2**: [SPIDER2](http://sparks-lab.org/yueyang/server/SPIDER2/)
@@ -1034,7 +1034,7 @@ After prediction, quality checks are critical:
   - Disallowed
 - **Glycine** is flexible; can be anywhere.
 
-**🧪 Tools for Model Assessment:**
+**Tools for Model Assessment:**
 
 - **WHATIF**: [WHATIF](http://swift.cmbi.ru.nl/whatif/)
 - **ANOLEA**: [SWISS-MODEL Workspace](http://swissmodel.expasy.org/workspace/)
@@ -1050,7 +1050,7 @@ After prediction, quality checks are critical:
 - Objective evaluation of accuracy
 - “Hubbard plots” visualize prediction error
 
-🔗 [CASP Website](http://predictioncenter.org/)
+[CASP Website](http://predictioncenter.org/)
 
 ### Exercise: Try Your Own Prediction!
 

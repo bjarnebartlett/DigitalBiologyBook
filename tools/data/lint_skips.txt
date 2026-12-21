@@ -1,0 +1,3 @@
+# <chapter number> <check>  # reason, date
+# A check a chapter is allowed to fail for now. Remove the line when the
+# chapter is fixed.
