@@ -1,0 +1,13 @@
+# Every dataset a listing reads. The build never touches the network:
+# downloads happen only in tools/fetch/ scripts, run deliberately.
+# Example entry:
+# - file: data/ch05/brca1_exons.fasta
+#   source: Ensembl
+#   accession: ENSG00000012048
+#   release: "Ensembl 113"
+#   genome_build: GRCh38
+#   retrieved: 2026-12-20
+#   license: "open"
+#   sha256: "<hash>"
+#   how_made: "tools/fetch/ch05_brca1.py"
+[]
