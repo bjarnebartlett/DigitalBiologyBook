@@ -1,4 +1,3 @@
-02-01 An Introduction to Biological Databases
 
 **Introduction to Biological Databases**
 
