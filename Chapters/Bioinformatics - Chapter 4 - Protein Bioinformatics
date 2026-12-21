@@ -702,4 +702,659 @@ Try one of the metalloprotein sequences from your Bb site using both tools.
 | **Neural network** | Machine learning model used in pattern recognition (e.g., in NetPhos). |
 | **Bioinformatics tool** | Computational software used for analyzing biological data. |
 
+**🧱🧬 Section 6: Membrane-Spanning Proteins and Topology Prediction**
+
+💡 **Suggested Emojis for the Title**:
+
+**🌊 Introduction: Proteins Across the Barrier**
+
+Biological membranes are not impenetrable walls—they are dynamic gateways guarded by a diverse class of **membrane-spanning proteins**. These proteins are embedded within the lipid bilayer and perform vital functions: signaling, transport, enzymatic activity, and structural roles.
+
+Predicting which regions of a protein span the membrane—and in what **orientation**—is critical in understanding its function, especially when solving its structure experimentally is not feasible.
+
+**🧱 Types of Membrane-Spanning Domains**
+
+Membrane proteins span the lipid bilayer in two main structural formats:
+
+1. **Alpha-helical segments**
+
+   * Typically 17–25 amino acids long
+
+   * Rich in hydrophobic residues (to interact with lipid tails)
+
+2. **Beta-barrels**
+
+   * Found mainly in outer membranes (e.g., mitochondria, Gram-negative bacteria)
+
+   * Rolled-up beta-strands forming a pore
+
+**🧭 Orientation Prediction: Which Side is Which?**
+
+Predicting **membrane topology** includes not just identifying the transmembrane (TM) segments, but also determining their **orientation**:
+
+* Which end is cytosolic?
+
+* Which faces the extracellular space?
+
+General rule: **Cytosolic loops tend to have more positively charged residues** (the "positive-inside rule").
+
+**🔍 Key Tools for TM Region and Orientation Prediction**
+
+**1\. TMHMM 🧪**
+
+* Based on a hidden Markov model trained on 160 TM proteins
+
+* Predicts TM segments and orientation (in/out)
+
+* Strength: High accuracy for TM regions; orientation prediction less reliable  
+  🔗 [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/)
+
+**🧪 Try It:** Use accession number **AAH27496.1**. Count TM regions. Check agreement with Entrez annotations.
+
+**2\. Phobius 🧬**
+
+* Avoids confusion between **signal peptides** and TM helices
+
+* Helps resolve both **TM regions** and **orientation**
+
+* Very useful for eukaryotic membrane proteins  
+  🔗 [Phobius](http://phobius.sbc.su.se/)
+
+🧠 Tip: Signal peptides are often cleaved off and can confuse TM predictors. Phobius accounts for this.
+
+**3\. Additional TM Predictors**
+
+* **DAS**: Based on dense alignment surface models  
+  🔗 [DAS](http://www.sbc.su.se/~miklos/DAS/)
+
+* **TopPred**: Uses hydropathy and positive-inside rule  
+  🔗 [TopPred](http://mobyle.pasteur.fr/cgi-bin/portal.py?#forms::toppred)
+
+* **PHDhtm**: Part of PredictProtein; uses machine learning  
+  🔗 [PredictProtein](http://predictprotein.org/)
+
+* **SOSUI**: Classifies soluble vs. membrane proteins  
+  🔗 [SOSUI](http://bp.nuap.nagoya-u.ac.jp/sosui/sosui_submit.html)
+
+**🧪 TM Prediction Exercise:**
+
+1. Use the **dpy.txt** sequence.
+
+2. Run **TMHMM** and **Phobius**.
+
+3. Compare predicted TM regions.
+
+4. List:
+
+   * Start and end positions
+
+   * Orientation (in/out)
+
+   * Prediction probabilities
+
+5. Do the tools agree? What might account for discrepancies?
+
+**🌀 Predicting Beta-Barrel Proteins**
+
+**Beta-barrel** membrane proteins are challenging to predict. Unlike alpha-helices, they have a regular alternation of hydrophobic and hydrophilic residues.
+
+**1\. TBBPred 🔁**
+
+* Uses **Support Vector Machines (SVMs)**
+
+* Predicts beta-barrel membrane-spanning segments  
+  🔗 [TBBPred](http://www.imtech.res.in/raghava/tbbpred/)  
+  (⚠️ May be down intermittently)
+
+**2\. PRED-TMBB 🧠**
+
+* Hidden Markov Model (HMM) based
+
+* Typically more stable server  
+  🔗 [PRED-TMBB](http://biophysics.biol.uoa.gr/PRED-TMBB/)
+
+**🧪 Beta-Barrel Exercise:**
+
+1. Use the **bbarrel.txt** protein.
+
+2. Run both **TBBPred** and **PRED-TMBB**.
+
+3. Answer:
+
+   * How many beta-barrel TM regions are predicted?
+
+   * Are both tools in agreement?
+
+   * What does that tell you about prediction limitations?
+
+**📚 Vocabulary List**
+
+| Term | Definition |
+| :---- | :---- |
+| **Transmembrane (TM) region** | A segment of a protein that spans the lipid bilayer. |
+| **Alpha-helix** | A common secondary structure in proteins; often found in TM regions. |
+| **Beta-barrel** | A cylindrical structure formed by beta strands; found in membrane pores. |
+| **Topology** | The orientation and number of TM segments in a membrane protein. |
+| **Signal peptide** | A short N-terminal sequence that directs proteins to membranes. |
+| **Hydropathy** | A measure of hydrophobicity/hydrophilicity of amino acids. |
+| **HMM (Hidden Markov Model)** | A statistical model used to predict sequential patterns. |
+| **SVM (Support Vector Machine)** | A machine learning approach for classification problems. |
+
+Would you like me to prepare a downloadable format of Chapter 5 Sections 5 & 6? I can generate LaTeX, Word, or Markdown if you're building this textbook collaboratively.
+
+**Predicting Protein Localization in the Cell**
+
+💡
+
+\\ **Suggested Emojis for the Title**:
+
+* 📍🧬🔍
+
+* 🧭🧫📦
+
+* 🚚🧬🧫
+
+* 🧬📦🏷️
+
+* 🧪🧬🌍
+
+* 🧠🔎🧫
+
+---
+
+**🧭 Introduction: Where Do Proteins Go?**
+
+Proteins are not just floating aimlessly within the cell—they are **sorted** and **sent** to very specific destinations. This intracellular **localization** is critical for proper function. A protein involved in DNA replication belongs in the nucleus, not the lysosome. An enzyme breaking down toxins may need to be in a peroxisome or mitochondrion.
+
+Cells use signal sequences embedded in proteins to direct them to the right place. As bioinformaticians, we can decode these signals using computational tools, allowing us to predict where a protein is most likely to function—**without even picking up a pipette**.
+
+---
+
+**🧬 What Is Protein Localization?**
+
+Protein localization refers to predicting the **final subcellular compartment** where a newly synthesized protein will reside. This can include:
+
+* Nucleus
+
+* Cytoplasm
+
+* Mitochondria
+
+* Endoplasmic reticulum
+
+* Golgi apparatus
+
+* Plasma membrane
+
+* Lysosome
+
+* Peroxisome
+
+* Extracellular space
+
+Some predictors even go one level deeper: within an organelle, is the protein embedded in a membrane, or free-floating internally?
+
+---
+
+**🛠️ Tools for Predicting Localization**
+
+These tools rely on **sequence motifs**, **machine learning**, and **homology** to predict destinations.
+
+**🔹 PSORT / WoLF PSORT**
+
+* Among the earliest localization predictors.
+
+* Uses a **k-nearest neighbor** (kNN) algorithm.
+
+* Different versions for different organisms:
+
+  * **PSORT**: for bacteria and plants
+
+  * **PSORT II**: for animals and yeast
+
+  * **WoLF PSORT**: most up-to-date; supports eukaryotes  
+    🔗 [WoLF PSORT](http://www.genscript.com/wolf-psort.html)
+
+🧠 *Example Output*:
+
+“Of the 32 nearest neighbors, 25 are extracellular, 3 are peroxisomal, 2 are mitochondrial.”
+
+**🔹 CELLO**
+
+* Combines **SVM (Support Vector Machine)** with homology-based approaches.
+
+* Predicts across both **prokaryotes** and **eukaryotes**.  
+  🔗 [CELLO](http://cello.life.nctu.edu.tw/)
+
+**🔹 MultiLoc2**
+
+* SVM-based predictor with added biological features:
+
+  * Signal peptides
+
+  * Amino acid composition
+
+  * Functional domain motifs
+
+* Can output 4 or 9 localization classes.  
+  🔗 [MultiLoc2](http://www-abi.informatik.uni-tuebingen.de/Services/MultiLoc2)
+
+**🔹 TargetP**
+
+* Focused on N-terminal targeting peptides.
+
+* Distinguishes between mitochondrial, chloroplast, secretory, and other signals.  
+  🔗 TargetP
+
+**🔹 MITOPROT**
+
+* Predicts **mitochondrial targeting sequences**.
+
+* Calculates probability of mitochondrial import.  
+  🔗 [MITOPROT](http://ihg.gsf.de/ihg/mitoprot.html)
+
+**🔹 ChloroP**
+
+* Predicts **chloroplast** transit peptides in plants.  
+  🔗 [ChloroP](http://www.cbs.dtu.dk/services/ChloroP/)
+
+**🔹 Predotar**
+
+* Focused on mitochondrial, plastid, and secretory targeting.  
+  🔗 Predotar
+
+---
+
+**🧪 Exercise: Predicting Localization**
+
+**Objective**: Use multiple localization tools to analyze a yeast mitochondrial protein.
+
+**Steps**:
+
+1. Input your sequence (e.g., from FASTA file) into:
+
+   * **TargetP**
+
+   * **WoLF PSORT**
+
+   * **MitoProt**
+
+   * **Predotar**
+
+   * **CELLO**
+
+   * **MultiLoc 2**
+
+2. Record:
+
+   * Predicted localization (e.g., mitochondrion, nucleus, extracellular)
+
+   * Confidence or probability scores
+
+3. Compare across tools:
+
+   * Do the predictions agree?
+
+   * Are there discrepancies?
+
+   * Which prediction seems most credible? Why?
+
+---
+
+**📚 Vocabulary List**
+
+| Term | Definition |
+| :---- | :---- |
+| **Protein localization** | The process of determining where in the cell a protein resides. |
+| **Signal peptide** | A short amino acid sequence that directs the protein to a specific organelle. |
+| **k-Nearest Neighbor (kNN)** | A machine learning method used for classification based on similarity. |
+| **Support Vector Machine (SVM)** | A supervised learning model used for classification and regression tasks. |
+| **Mitochondrial targeting sequence** | Sequence that directs proteins to the mitochondria. |
+| **Subcellular compartment** | Any distinct structure within a cell with a specific function. |
+| **Homology search** | Finding similar sequences to infer function or localization. |
+| **Organelle** | Specialized subunit within a cell (e.g., nucleus, mitochondrion). |
+
+**🌀🧬 Section 6-3: Predicting Protein Secondary Structure from Sequence**
+
+**🧠 Introduction: The Shape Within the Sequence**
+
+A protein’s structure is the blueprint of its function. While the **primary structure** is the amino acid sequence, the **secondary structure** describes local folding patterns—like **alpha helices**, **beta sheets**, and **loops**—that form the building blocks of the final 3D conformation.
+
+Secondary structure prediction is one of the most fundamental tasks in structural bioinformatics. Using only sequence data, we can anticipate how the protein begins to fold—a powerful tool for function prediction, structural modeling, and experimental planning.
+
+**🧩 The Main Types of Secondary Structures**
+
+**🔹 Alpha-Helices (🌀)**
+
+* Most common secondary structure
+
+* Right-handed coils: \~3.6 residues per turn
+
+* Average length: \~10 amino acids (5–40 range)
+
+* Often amphipathic: hydrophobic residues every 3–4 residues
+
+* Enriched in: alanine, leucine, methionine, glutamine
+
+* Disrupted by: proline, glycine
+
+**🔹 Beta-Sheets (📐)**
+
+* Formed by hydrogen bonding between backbone atoms of beta strands
+
+* Strands are \~5–10 amino acids long
+
+* Arranged in **parallel** (same direction) or **antiparallel** (opposite)
+
+* Often pleated; can be broken by proline
+
+**🔹 Loops and Coils (🔁)**
+
+* Connect helices and sheets
+
+* Found on the surface; variable length and composition
+
+* More flexible and prone to insertions/deletions
+
+* Commonly polar, often enriched in glycine and serine
+
+**🛠️ Strategies for Secondary Structure Prediction**
+
+**🔸 1\. Chou-Fasman Method (Classic)**
+
+* Based on amino acid **propensity scores**
+
+* Simple frequency-based model
+
+* P \> 1 \= likely to form a given structure
+
+* Accuracy: \~50–60%
+
+🔗 Try it: [Chou-Fasman Tool](http://fasta.bioch.virginia.edu/fasta_www2/fasta_www.cgi?rm=misc1)
+
+**🔸 2\. GOR Method (Garnier-Osguthorpe-Robson)**
+
+* Considers neighboring residues (window size: 17\)
+
+* Predicts helix, turn, coil, or sheet
+
+* Conditional probability-based
+
+* Accuracy: \~64% for helices/coils, lower for sheets
+
+**🔸 3\. Neural Networks**
+
+* First introduced by Qian & Sejnowski (1988)
+
+* Modern models trained on known structures
+
+* Combine multiple features: sequence windows, profiles, alignments
+
+* Accuracy: \~70–75%; higher with homology
+
+**Notable Tools:**
+
+* **HNN** 🔗 [HNN Server](http://npsa-pbil.ibcp.fr/cgi-bin/npsa_automat.pl?page=/NPSA/npsa_hnn.html)
+
+* **PHD** 🔗 [PHD Server](http://npsa-pbil.ibcp.fr/cgi-bin/npsa_automat.pl?page=/NPSA/npsa_phd.html)
+
+* **YASPIN** (backup) 🔗 [YASPIN](http://www.ibi.vu.nl/programs/yaspinwww/)
+
+**🔸 4\. Homology-Based Methods**
+
+* Combine neural networks with **PSI-BLAST** or **multiple sequence alignment**
+
+* More accurate than ab initio
+
+**Notable Tools:**
+
+* **PSIPRED** 🔗 [PSIPRED](http://bioinf.cs.ucl.ac.uk/psipred/)
+
+* **SSPro** 🔗 [SSPro via SCRATCH](http://www.ics.uci.edu/~baldig/scratch/)
+
+* **SPIDER2** 🔗 [SPIDER2](http://sparks-lab.org/yueyang/server/SPIDER2/)
+
+* **DISTILL** 🔗 [DISTILL](http://distillf.ucd.ie/distill/)
+
+* **JPred** 🔗 [JPred](http://www.compbio.dundee.ac.uk/jpred/)
+
+**🧪 Practical Exercise**
+
+**Objective**: Compare predictions from neural network and homology-based methods
+
+**Steps**:
+
+1. Use the **SARS coronavirus protein** or **AAF04616.1** (from Bb site).
+
+2. Run through these tools:
+
+   * HNN
+
+   * PHD
+
+   * DISTILL
+
+   * PSIPRED
+
+3. Count:
+
+   * Number of alpha helices and beta sheets
+
+   * Longest continuous stretch of each type
+
+4. Analyze:
+
+   * Do the tools agree?
+
+   * Are results more confident in some regions?
+
+   * How do predicted loops correspond to known functional sites?
+
+**🧪 Optional: Solvent Accessibility**
+
+Knowing if a residue is **buried or exposed** can hint at active sites or binding regions.
+
+* **PHDacc** (via PredictProtein)
+
+* **JPred**
+
+* Scales: B \= buried, E \= exposed; numeric 0–9 confidence score
+
+**📚 Vocabulary List**
+
+| Term | Definition |
+| :---- | :---- |
+| **Secondary structure** | Local folding pattern (helix, sheet, coil) in proteins |
+| **Alpha helix** | Right-handed helical structure stabilized by H-bonds |
+| **Beta sheet** | Sheet-like structure formed by H-bonding between beta strands |
+| **Loop/coil** | Non-repeating flexible region connecting structural motifs |
+| **Propensity score** | Likelihood of an amino acid appearing in a specific structure |
+| **Neural network** | Machine learning model trained to recognize structural features |
+| **PSI-BLAST** | Iterative BLAST using position-specific scoring matrices |
+| **Solvent accessibility** | Degree to which a residue is exposed to solvent (e.g., water) |
+
+**🧱🧬 Section 9: 3D Protein Structure – Prediction and Determination**
+
+**🧠 Introduction: Folding into Function**
+
+The three-dimensional (3D) structure of a protein is more than just a folded string—it determines the protein’s function, interaction partners, and biological role. Experimental structure determination can take years, but computational predictions can offer valuable insights and guide laboratory work.
+
+Thanks to advances in **bioinformatics**, we can predict 3D structures from sequence using methods like **homology modeling**, **threading**, and **ab initio** folding. This section walks through these methods, their strengths and weaknesses, and how you can access structure predictions today.
+
+**🔬 Experimental Methods for 3D Structure**
+
+**🧊 X-Ray Crystallography**
+
+* Determines \~80% of known structures.
+
+* Requires crystals (difficult to grow).
+
+* High resolution.
+
+* Example: Myoglobin (the first protein structure solved).
+
+**💧 Nuclear Magnetic Resonance (NMR)**
+
+* Works in solution—no crystallization required.
+
+* Suitable for small proteins (typically \<350 amino acids).
+
+* Gives dynamic ensemble of structures.
+
+**🧪 Criteria for Target Proteins**
+
+**Historically**:
+
+* Small, soluble, abundant proteins (e.g., hemoglobin, cytochromes, insulin)
+
+**Modern selection**:
+
+* Diverse phylogenetic representation
+
+* Medically relevant proteins
+
+* Members of uncharacterized families
+
+* Whole-genome initiatives (e.g., *Mycobacterium tuberculosis*)
+
+**🧬 Approaches to Predicting 3D Structure**
+
+**🔹 1\. Homology Modeling (Template-based)**
+
+* Uses known structures of homologous proteins
+
+* Highly accurate if **\>50% sequence identity**
+
+* **Steps**:
+
+  1. Template selection (BLAST search against PDB)
+
+  2. Sequence alignment
+
+  3. Backbone modeling
+
+  4. Loop modeling
+
+  5. Sidechain refinement
+
+  6. Model evaluation (e.g., Ramachandran plot)
+
+🛠 Tools:
+
+* **SWISS-MODEL**, **Modeller**
+
+* **PHYRE2**: [phyre2](http://www.sbg.bio.ic.ac.uk/phyre2/)
+
+* **Proteus**: [Proteus via MyBioSoftware](http://www.mybiosoftware.com/protein-sequence-analysis/3800)
+
+**🔹 2\. Threading (Fold recognition)**
+
+* Identifies similar 3D folds even with **low sequence similarity**
+
+* Assumes limited number of folds (\~1,000–2,000)
+
+* Uses energy or profile methods to select best fit
+
+🛠 Tools:
+
+* **FUGUE**: [FUGUE](http://mizuguchilab.org/fugue/)
+
+* **3D-PSSM** (part of PHYRE)
+
+* **I-TASSER**, **RaptorX**
+
+**🔹 3\. Ab Initio Prediction**
+
+* Predicts structure purely from sequence
+
+* Most computationally intensive
+
+* Less accurate; used when no templates available
+
+🛠 Tools:
+
+* **Robetta**: [Robetta](http://robetta.bakerlab.org/)
+
+* **SPIDER2**: [SPIDER2](http://sparks-lab.org/yueyang/server/SPIDER2/)
+
+* **AlphaFold** (DeepMind, cutting-edge, high accuracy)
+
+**🧪 Model Evaluation**
+
+After prediction, quality checks are critical:
+
+**📈 Ramachandran Plot**
+
+* Evaluates φ (phi) and ψ (psi) angles
+
+* Classifies regions:
+
+  * Favored
+
+  * Allowed
+
+  * Generously allowed
+
+  * Disallowed
+
+* **Glycine** is flexible; can be anywhere.
+
+**🧪 Tools for Model Assessment:**
+
+* **WHATIF**: [WHATIF](http://swift.cmbi.ru.nl/whatif/)
+
+* **ANOLEA**: [SWISS-MODEL Workspace](http://swissmodel.expasy.org/workspace/)
+
+* **Verify3D**: [Verify3D](http://services.mbi.ucla.edu/Verify_3D/)
+
+* **PROCHECK**: [PROCHECK](http://www.ebi.ac.uk/thornton-srv/software/PROCHECK/)
+
+**🧪 CASP: Community Challenge for Prediction**
+
+**CASP** \= *Critical Assessment of Techniques for Protein Structure Prediction*
+
+* Biennial competition
+
+* Participants are given sequences for unpublished structures
+
+* Objective evaluation of accuracy
+
+* “Hubbard plots” visualize prediction error
+
+🔗 [CASP Website](http://predictioncenter.org/)
+
+**🧪 Exercise: Try Your Own Prediction\!**
+
+1. Use a sequence from Bb (e.g., a viral envelope protein).
+
+2. Submit to:
+
+   * **PHYRE2**
+
+   * **FUGUE**
+
+   * **Robetta**
+
+3. Visualize the model (e.g., in PyMOL or Cn3D).
+
+4. Evaluate:
+
+   * What is the confidence score?
+
+   * How many residues are in favored Ramachandran regions?
+
+   * Does predicted structure agree with expected function?
+
+**📚 Vocabulary List**
+
+| Term | Definition |
+| :---- | :---- |
+| **Tertiary structure** | The overall 3D fold of a protein, formed from secondary structures. |
+| **Homology modeling** | Predicting structure by aligning to a known structure of a homologous protein. |
+| **Threading** | Matching a sequence to known folds regardless of sequence similarity. |
+| **Ab initio** | Predicting structure from sequence alone, without templates. |
+| **Ramachandran plot** | Graphical representation of backbone dihedral angles for amino acids. |
+| **PDB** | Protein Data Bank—a repository of experimentally determined structures. |
+| **CASP** | Community-wide challenge to test structure prediction methods. |
+
 
