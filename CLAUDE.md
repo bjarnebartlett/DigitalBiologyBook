@@ -51,6 +51,7 @@ numbers inside a chapter ("2.1") stay only where the prose refers to them.
 | `source_material/drafting/` | seed prompts and Claude's replies cut from chapter tops |
 | `tools/` | the task runner and checks; `tools/data/` holds their lists |
 | `templates/chapter.md` | the shape of a new chapter |
+| `.claude/` | skills (`/edit-start`, `/review-chapter`, ...) and hooks; see its `README.md` |
 
 ## Bringing in a chapter from Google Docs or a chat
 
@@ -283,10 +284,15 @@ move it into "Writing style" above (or "Code style"), then apply it across the
 book on request. Rules I reject go to the "Retired" section of `edit_log.md`
 and are never proposed again.
 
-When I say I'm starting to edit a chapter, tag the commit (`edit-start-NN`). When
-I say I'm done, diff from that tag, capture the lessons, and remove the tag.
+When I say I'm starting to edit a chapter, run `/edit-start NN`. When I say I'm
+done, run `/edit-done NN`. The start is recorded as a local tag
+(`edit-start-NN`) and as a commit hash in `STATUS.md`, because a tag doesn't
+reach a new clone or a cloud session. `/apply-edit-rules` applies the rules.
 
 ## Reviews
+
+`/review-chapter NN` writes the review and `/apply-review NN` applies what I
+accepted. Both follow these rules:
 
 - A **review** reads a chapter as the target reader would, knowing only what the
   earlier chapters said, and lists each place where that reader would stop: an
@@ -344,11 +350,15 @@ Add one entry each time something costs real time. Date each entry.
   notes. Look for chat leftovers ("Would you like me to...", "CopyEdit",
   "Suggested Emojis") and for equations pasted as garbled MathML text
   (`max⁡{0F(i−1,…`). `uv run tip lint` finds the first kind; read the second.
+- [2026-12-22] Eckel's repository is CC BY-NC-ND 4.0: changed versions of his
+  files can't be shared, and this repository is public. Use his methods, but
+  write our own text, and don't paste his files in.
 - [2026-12-21] Rename a chapter with `git mv` in a commit of its own, before
   any edit, so git follows the file's history across the rename.
 
 ## Pointers
 
+- `.claude/README.md`: the skills, what each is for, and where they came from.
 - `STATUS.md`: chapter status.
 - `edit_log.md`: candidates, rules, and retired rules from my edits.
 - `reviews/`: review files with verdicts.

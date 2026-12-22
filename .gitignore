@@ -13,3 +13,6 @@ build/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# Personal Claude Code settings; the shared ones are in .claude/settings.json
+/.claude/settings.local.json
