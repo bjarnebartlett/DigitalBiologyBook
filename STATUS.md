@@ -116,6 +116,7 @@ Lint ⬜ for 01, 02, 04–07 and 09 is the banned-phrase list only ("simply",
 
 Chapters with an open `edit-start-NN` git tag. Requests that don't name a file
 ("fix that sentence about read depth") are looked up in these chapters first.
+`/edit-start NN` adds a line with the starting commit; `/edit-done NN` removes it.
 
 - *(none)*
 
